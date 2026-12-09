@@ -1,0 +1,1857 @@
+{
+ "NIV": {
+  "0": {
+   "cod": "P0",
+   "nome": "P0 · Emergência",
+   "meta": "Não postergar: aquisição imediata",
+   "acao": "O atraso pode causar morte, sequela ou perda de janela terapêutica",
+   "laudo": "Comunicar o achado crítico diretamente à equipe assistente, além de registrar no laudo"
+  },
+  "1": {
+   "cod": "P1",
+   "nome": "P1 · Urgência alta",
+   "meta": "Preferencialmente em até 1 h",
+   "acao": "O atraso pode causar deterioração ou atrasar intervenção necessária",
+   "laudo": "Laudo no mesmo turno; achado que mude cirurgia, transferência, drenagem ou UTI comunicado diretamente e documentado"
+  },
+  "2": {
+   "cod": "P2",
+   "nome": "P2 · Urgência",
+   "meta": "Mesmo turno, idealmente até 6 h",
+   "acao": "Importante para a condução, mas pode aguardar algumas horas",
+   "laudo": "Laudo no mesmo turno; achado que mude cirurgia, transferência, drenagem ou UTI comunicado diretamente e documentado"
+  },
+  "3": {
+   "cod": "P3",
+   "nome": "P3 · Prioritário",
+   "meta": "Até 24 h",
+   "acao": "Necessário durante a internação; pode aguardar até o dia seguinte",
+   "laudo": "Fluxo habitual, no prazo institucional para internados; destacar achados incidentais relevantes"
+  },
+  "4": {
+   "cod": "P4",
+   "nome": "P4 · Eletivo / programável",
+   "meta": "Agendar",
+   "acao": "Atraso sem risco clínico relevante; o resultado não muda a conduta imediata",
+   "laudo": "Fluxo habitual; destacar achados incidentais relevantes"
+  },
+  "5": {
+   "cod": "?",
+   "nome": "Indicação insuficiente",
+   "meta": "Devolver pedido",
+   "acao": "O texto não permite enquadrar em critério; solicitar hipótese, sintoma e início e sinais de instabilidade",
+   "laudo": "Radiologia identifica o pedido incompleto e solicita complementação"
+  }
+ },
+ "DEC": {
+  "0": {
+   "ex": "Não",
+   "exD": "Fazer agora, sem fila",
+   "la": "Não",
+   "laD": "Laudo imediato; comunicar o achado crítico direto à equipe"
+  },
+  "1": {
+   "ex": "Não",
+   "exD": "Fazer hoje, em até 1 h",
+   "la": "Não",
+   "laD": "Laudo no mesmo turno"
+  },
+  "2": {
+   "ex": "Não",
+   "exD": "Fazer hoje, no mesmo turno (até 6 h)",
+   "la": "Não",
+   "laD": "Laudo no mesmo turno"
+  },
+  "3": {
+   "ex": "Sim",
+   "exD": "Pode ficar para o dia seguinte (até 24 h)",
+   "la": "Sim",
+   "laD": "Laudo em até 24 h, no prazo para internados"
+  },
+  "4": {
+   "ex": "Sim",
+   "exD": "Agendar",
+   "la": "Sim",
+   "laD": "Fluxo habitual de laudo"
+  },
+  "5": {
+   "ex": "—",
+   "exD": "Devolver ao solicitante antes de decidir",
+   "la": "—",
+   "laD": "Sem exame, sem laudo"
+  }
+ },
+ "FONTES": {
+  "AIS": {
+   "c": "Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. Stroke. 2026. AHA/ASA.",
+   "u": "https://doi.org/10.1161/STR.0000000000000513",
+   "s": "AHA/ASA 2026 · AVC isquêmico agudo"
+  },
+  "ICH": {
+   "c": "Greenberg SM, et al. 2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage. Stroke. 2022;53(7):e282–e361.",
+   "u": "https://doi.org/10.1161/STR.0000000000000407",
+   "s": "AHA/ASA 2022 · Hemorragia intracerebral"
+  },
+  "CCHR": {
+   "c": "Stiell IG, et al. The Canadian CT Head Rule for patients with minor head injury. Lancet. 2001;357(9266):1391–1396.",
+   "u": "https://ohri.ca/emerg/cdr/cthead.html",
+   "s": "Canadian CT Head Rule (Lancet 2001)"
+  },
+  "NICE": {
+   "c": "National Institute for Health and Care Excellence. Head injury: assessment and early management (NG232). 2023.",
+   "u": "https://www.nice.org.uk/guidance/ng232",
+   "s": "NICE NG232 2023 · TCE"
+  },
+  "PE": {
+   "c": "2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. Circulation. 2026;153(12):e977–e1051.",
+   "u": "https://doi.org/10.1161/CIR.0000000000001415",
+   "s": "AHA/ACC 2026 · Embolia pulmonar aguda"
+  },
+  "AORTA": {
+   "c": "Mazzolai L, et al. 2024 ESC Guidelines for the management of peripheral arterial and aortic diseases. Eur Heart J. 2024;45(36):3538–3700.",
+   "u": "https://doi.org/10.1093/eurheartj/ehae179",
+   "s": "ESC 2024 · Doenças arteriais periféricas e da aorta"
+  },
+  "CHEST": {
+   "c": "Gulati M, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain. Circulation. 2021;144(22):e368–e454.",
+   "u": "https://doi.org/10.1161/CIR.0000000000001029",
+   "s": "AHA/ACC 2021 · Dor torácica"
+  },
+  "TRAUMA": {
+   "c": "Rossaint R, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27:80.",
+   "u": "https://doi.org/10.1186/s13054-023-04327-7",
+   "s": "Diretriz europeia 2023 · Sangramento no trauma"
+  },
+  "AMI": {
+   "c": "Bala M, et al. Acute mesenteric ischemia: updated guidelines of the World Society of Emergency Surgery. World J Emerg Surg. 2022;17:54.",
+   "u": "https://doi.org/10.1186/s13017-022-00443-x",
+   "s": "WSES 2022 · Isquemia mesentérica aguda"
+  },
+  "ASBO": {
+   "c": "Ten Broek RPG, et al. Bologna guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO): 2017 update. World J Emerg Surg. 2018;13:24.",
+   "u": "https://doi.org/10.1186/s13017-018-0185-2",
+   "s": "WSES 2018 · Obstrução intestinal"
+  },
+  "PANC": {
+   "c": "Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. Am J Gastroenterol. 2024;119(3):419–437.",
+   "u": "https://doi.org/10.14309/ajg.0000000000002645",
+   "s": "ACG 2024 · Pancreatite aguda"
+  },
+  "SEPSIS": {
+   "c": "Evans L, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. Crit Care Med. 2021;49(11):e1063–e1143.",
+   "u": "https://doi.org/10.1097/CCM.0000000000005337",
+   "s": "Surviving Sepsis Campaign 2021 · controle de foco"
+  },
+  "ACR": {
+   "c": "American College of Radiology. ACR Appropriateness Criteria®. Tópicos indicados em cada critério.",
+   "u": "https://acsearch.acr.org/list",
+   "s": "ACR Appropriateness Criteria"
+  },
+  "ACOG": {
+   "c": "ACOG Committee Opinion No. 723: Guidelines for Diagnostic Imaging During Pregnancy and Lactation. Obstet Gynecol. 2017;130(4):e210–e216.",
+   "u": "https://doi.org/10.1097/AOG.0000000000002355",
+   "s": "ACOG 723 · Imagem na gestação"
+  },
+  "GENTLY": {
+   "c": "Image Gently Alliance. Recomendações de radioproteção em imagem pediátrica.",
+   "u": "https://www.imagegently.org",
+   "s": "Image Gently · TC pediátrica"
+  },
+  "CONTR": {
+   "c": "Davenport MS, et al. Use of Intravenous Iodinated Contrast Media in Patients with Kidney Disease: Consensus Statements from the American College of Radiology and the National Kidney Foundation. Radiology. 2020;294(3):660–668.",
+   "u": "https://doi.org/10.1148/radiol.2019192094",
+   "s": "ACR/NKF 2020 · Contraste iodado e função renal"
+  },
+  "LOCAL": {
+   "c": "Protocolo institucional de priorização de TC (UDI/HC-UFPE), em validação com as clínicas solicitantes.",
+   "u": "",
+   "s": "Protocolo institucional (em validação)"
+  }
+ },
+ "EX": {
+  "": "Não informado",
+  "cranio": "TC / angio-TC de crânio",
+  "face": "TC de face, seios, órbitas ou mastoides",
+  "pescoco": "TC / angio-TC de pescoço",
+  "coluna": "TC de coluna",
+  "torax": "TC de tórax",
+  "angiopulm": "Angio-TC de artérias pulmonares",
+  "angioaorta": "Angio-TC de aorta",
+  "angiovenosa": "Angio-TC venosa",
+  "abdome": "TC de abdome / pelve",
+  "angioabd": "Angio-TC de abdome / mesentérica",
+  "membro": "TC de membros / articulações"
+ },
+ "ALT": {
+  "tep": [
+   {
+    "est": 1,
+    "o": "Probabilidade clínica (Wells ou Genebra) e D-dímero",
+    "q": "Paciente estável com probabilidade não alta: D-dímero normal (ajustado à idade acima de 50 anos) dispensa a angio-TC. Probabilidade alta: ir direto à angio-TC, sem D-dímero.",
+    "f": "PE"
+   },
+   {
+    "ins": 1,
+    "o": "Ecocardiograma à beira-leito",
+    "q": "Paciente instável em que a angio-TC não pode ser feita de imediato: sinais de sobrecarga de VD sustentam a conduta.",
+    "f": "PE"
+   },
+   {
+    "o": "Doppler venoso de membros inferiores",
+    "q": "Gestante ou contraindicação ao contraste: TVP confirmada permite tratar sem angio-TC.",
+    "f": "PE"
+   }
+  ],
+  "aor": [
+   {
+    "o": "Probabilidade clínica (ADD-RS) e D-dímero",
+    "q": "Baixa probabilidade com D-dímero normal torna síndrome aórtica improvável; alta probabilidade vai direto à angio-TC.",
+    "f": "AORTA"
+   },
+   {
+    "o": "Ecocardiograma transtorácico à beira-leito",
+    "q": "Avaliação inicial no instável (derrame pericárdico, insuficiência aórtica, flap); não substitui a angio-TC.",
+    "f": "AORTA"
+   }
+  ],
+  "dsub": [
+   {
+    "est": 1,
+    "o": "Probabilidade clínica (Wells ou Genebra) e D-dímero",
+    "q": "Paciente estável com probabilidade não alta: D-dímero normal (ajustado à idade acima de 50 anos) dispensa a angio-TC. Probabilidade alta: ir direto à angio-TC, sem D-dímero.",
+    "f": "PE"
+   },
+   {
+    "ins": 1,
+    "o": "Ecocardiograma à beira-leito",
+    "q": "Paciente instável em que a angio-TC não pode ser feita de imediato: sinais de sobrecarga de VD sustentam a conduta.",
+    "f": "PE"
+   },
+   {
+    "o": "Doppler venoso de membros inferiores",
+    "q": "Gestante ou contraindicação ao contraste: TVP confirmada permite tratar sem angio-TC.",
+    "f": "PE"
+   }
+  ],
+  "dtor": [
+   {
+    "o": "ECG e troponina",
+    "q": "Antes da TC em toda dor torácica aguda, para identificar síndrome coronariana aguda.",
+    "f": "CHEST"
+   }
+  ],
+  "avc": [
+   {
+    "o": "Glicemia capilar",
+    "q": "Único exame laboratorial que deve preceder a imagem; não atrasar a TC por outros exames.",
+    "f": "AIS"
+   }
+  ],
+  "cons": [
+   {
+    "o": "Glicemia capilar",
+    "q": "Antes da TC: hipoglicemia é causa reversível de rebaixamento e de déficit focal.",
+    "f": "LOCAL"
+   }
+  ],
+  "conf": [
+   {
+    "o": "Glicemia capilar, eletrólitos e revisão de medicações",
+    "q": "Causas metabólicas e tóxicas de confusão aguda são frequentes no internado.",
+    "f": "ACR",
+    "t": "Altered Mental Status, Coma, Delirium, and Psychosis"
+   }
+  ],
+  "tceL": [
+   {
+    "o": "Aplicar a Canadian CT Head Rule",
+    "q": "Sem nenhum critério da regra, a TC não está indicada; observação clínica.",
+    "f": "CCHR"
+   }
+  ],
+  "tceR": [
+   {
+    "o": "Aplicar a Canadian CT Head Rule",
+    "q": "Confirmar que há critério da regra antes de solicitar.",
+    "f": "CCHR"
+   }
+  ],
+  "cefS": [
+   {
+    "o": "RM de crânio",
+    "q": "Suspeita de metástase ou de lesão expansiva sem sinal de hipertensão intracraniana: RM tem maior sensibilidade.",
+    "f": "ACR",
+    "t": "Headache"
+   }
+  ],
+  "cef": [
+   {
+    "o": "Avaliação clínica de sinais de alarme",
+    "q": "Sem sinal de alarme, a imagem não está indicada.",
+    "f": "ACR",
+    "t": "Headache"
+   }
+  ],
+  "medu": [
+   {
+    "o": "RM da coluna",
+    "q": "Exame de escolha na suspeita de compressão medular; TC só se RM indisponível ou contraindicada.",
+    "f": "ACR",
+    "t": "Myelopathy"
+   }
+  ],
+  "tvc": [
+   {
+    "o": "RM com venografia",
+    "q": "Alternativa à angio-TC venosa, sobretudo em gestantes e jovens.",
+    "f": "ACR",
+    "t": "Cerebrovascular Diseases–Stroke and Stroke-Related Conditions"
+   }
+  ],
+  "conv": [
+   {
+    "o": "RM de crânio eletiva",
+    "q": "Investigação etiológica da primeira crise em paciente que recuperou o nível de consciência.",
+    "f": "ACR",
+    "t": "Seizures and Epilepsy"
+   }
+  ],
+  "liq": [
+   {
+    "o": "Beta-2 transferrina na secreção",
+    "q": "Confirma que a secreção nasal é liquor antes de investigar o local da fístula.",
+    "f": "LOCAL"
+   }
+  ],
+  "poli": [
+   {
+    "o": "FAST (US à beira-leito)",
+    "q": "Paciente instável: líquido livre orienta a ida ao centro cirúrgico sem passar pela TC.",
+    "f": "TRAUMA"
+   }
+  ],
+  "tpel": [
+   {
+    "o": "FAST (US à beira-leito) e radiografia de pelve",
+    "q": "Paciente instável: orientam cirurgia ou embolização sem passar pela TC.",
+    "f": "TRAUMA"
+   }
+  ],
+  "isqM": [
+   {
+    "o": "Doppler arterial e índice tornozelo-braquial",
+    "q": "Confirmação à beira-leito; não atrasar a revascularização.",
+    "f": "AORTA"
+   }
+  ],
+  "dap": [
+   {
+    "o": "Doppler arterial e índice tornozelo-braquial",
+    "q": "Primeira linha na doença arterial periférica sem isquemia aguda.",
+    "f": "AORTA"
+   }
+  ],
+  "isqMes": [
+   {
+    "o": "Lactato",
+    "q": "Lactato normal não exclui isquemia mesentérica; não atrasar a angio-TC por ele.",
+    "f": "AMI"
+   }
+  ],
+  "sang": [
+   {
+    "o": "US à beira-leito e Hb seriada",
+    "q": "Pós-biópsia ou pós-procedimento estável: US identifica hematoma; angio-TC se queda de Hb persistir ou houver instabilidade.",
+    "f": "LOCAL"
+   }
+  ],
+  "hdig": [
+   {
+    "o": "Endoscopia digestiva",
+    "q": "Primeira linha na hemorragia digestiva; angio-TC se sangramento ativo com instabilidade ou endoscopia inconclusiva.",
+    "f": "ACR",
+    "t": "Nonvariceal Upper Gastrointestinal Bleeding"
+   }
+  ],
+  "colang": [
+   {
+    "o": "US de abdome",
+    "q": "Primeira linha para dilatação de vias biliares e colecistite; TC ou colangio-RM para causa e complicações.",
+    "f": "ACR",
+    "t": "Right Upper Quadrant Pain; Jaundice"
+   }
+  ],
+  "apen": [
+   {
+    "o": "US de abdome",
+    "q": "Primeira linha em crianças, gestantes, mulheres jovens e na suspeita de colecistite.",
+    "f": "ACR",
+    "t": "Right Lower Quadrant Pain"
+   }
+  ],
+  "dab": [
+   {
+    "o": "US de abdome",
+    "q": "Crianças, gestantes e mulheres jovens com dor pélvica ou em fossa ilíaca.",
+    "f": "ACR",
+    "t": "Acute Nonlocalized Abdominal Pain"
+   }
+  ],
+  "uro": [
+   {
+    "o": "US de rins e vias urinárias (ou do enxerto)",
+    "q": "Primeira linha para hidronefrose e coleções; TC se inconclusivo.",
+    "f": "ACR",
+    "t": "Acute Pyelonephritis"
+   }
+  ],
+  "pielo": [
+   {
+    "o": "US de rins e vias urinárias",
+    "q": "Primeira linha; TC sem contraste para litíase se o US não esclarecer.",
+    "f": "ACR",
+    "t": "Acute Onset Flank Pain–Suspicion of Stone Disease"
+   }
+  ],
+  "panc": [
+   {
+    "o": "Lipase/amilase e US de abdome",
+    "q": "Diagnóstico é clínico-laboratorial; US para etiologia biliar. TC só após 72 h sem melhora, com piora ou dúvida diagnóstica.",
+    "f": "PANC"
+   }
+  ],
+  "ileo": [
+   {
+    "o": "Radiografia de abdome",
+    "q": "Pode diferenciar íleo de obstrução e acompanhar a evolução.",
+    "f": "ACR",
+    "t": "Suspected Small-Bowel Obstruction"
+   }
+  ],
+  "pneu": [
+   {
+    "o": "Radiografia de tórax e US de tórax",
+    "q": "Primeira linha para pneumonia e derrame; US orienta a punção ou drenagem.",
+    "f": "ACR",
+    "t": "Acute Respiratory Illness in Immunocompetent Patients"
+   }
+  ],
+  "disp": [
+   {
+    "o": "Radiografia de tórax",
+    "q": "Primeira linha na dispneia sem suspeita de TEP.",
+    "f": "ACR",
+    "t": "Acute Respiratory Illness in Immunocompetent Patients"
+   }
+  ],
+  "frat": [
+   {
+    "o": "Radiografia",
+    "q": "Primeira linha; TC para planejamento cirúrgico ou se a radiografia for inconclusiva.",
+    "f": "ACR",
+    "t": "Acute Hip Pain–Suspected Fracture; Acute Trauma to the Knee"
+   }
+  ],
+  "dispo": [
+   {
+    "o": "Radiografia",
+    "q": "Responde à posição de sondas, cateteres, drenos e da maioria dos corpos estranhos.",
+    "f": "LOCAL"
+   }
+  ],
+  "face": [
+   {
+    "o": "Radiografia panorâmica e avaliação odontológica",
+    "q": "Infecção odontogênica sem febre, trismo ou edema extenso.",
+    "f": "LOCAL"
+   }
+  ]
+ },
+ "INSTAB": "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+ "CRON": "\\bha\\s+(cerca de\\s+)?([7-9]|[1-9]\\d)\\s+dias|\\bha\\s+(cerca de\\s+)?(\\d+|um|uma|dois|duas|tres|quatro|cinco|seis|varias|alguns|algumas|mais de \\w+)\\s+(semanas?|mes(es)?|anos?)\\b|\\bcronic|longa data|sequela",
+ "ANTIC": "anticoag|heparin|enoxa|clexane|varfarin|marevan|rivarox|xarelto|apixab|eliquis|dabigat|\\baas\\b|clopidog|antiagreg|\\binr\\b|plaquetop|coagulopat|hemofil",
+ "GEST": "gestant|gravid|gestacao|\\big\\s*\\d|semanas de gestacao|\\bcob\\b",
+ "PED": "\\brn\\b|recem[- ]?nasc|neonat|lactente|crianc|\\bmenor\\b|pediatr|\\bucin|uti neo",
+ "NEGPRE": "(controle (de |da |do )?|\\bsem|\\bnega|\\bnegou|ausencia de|\\bnao (ha|tem|apresenta|houve)?|afastad[oa]s?|descartad[oa]s?|passado de|historia (previa )?de|antecedentes? de|\\bhx de)\\s*([a-z]+\\s+){0,2}$",
+ "NEGPOS": "^\\s*(previ[oa]s?|antig[oa]|em 20\\d\\d|de 20\\d\\d|ha \\d+ anos|\\(?\\d{2}\\/\\d{2}\\/?\\d*\\)?\\s*$|interrogad[oa] e descartad|descartad)",
+ "ALT_GEST": {
+  "o": "US e RM",
+  "q": "Gestante: preferir métodos sem radiação ionizante; TC só se a resposta não puder ser obtida por eles.",
+  "f": "ACOG"
+ },
+ "ALT_PED": {
+  "o": "US ou RM",
+  "q": "Criança ou neonato: preferir quando responderem à pergunta clínica.",
+  "f": "GENTLY"
+ },
+ "R": [
+  {
+   "id": "det",
+   "n": 0,
+   "g": "Geral",
+   "nm": "Deterioração clínica rápida, insuficiência respiratória ou hipoxemia grave sem diagnóstico definido",
+   "r": "deteriorac|piora (clinica )?(subita|rapida)|insuficiencia respiratoria (aguda|grave|progressiva)|hipoxemia grave",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC dirigida à hipótese principal, após estabilização",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "",
+    "cranio",
+    "face",
+    "pescoco",
+    "coluna",
+    "torax",
+    "angiopulm",
+    "angioaorta",
+    "angiovenosa",
+    "abdome",
+    "angioabd",
+    "membro"
+   ]
+  },
+  {
+   "id": "transf",
+   "n": 1,
+   "g": "Geral",
+   "nm": "Exame necessário antes de transferência para outro hospital",
+   "r": "transferenc|transferir|antes de transfer",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Exame que a equipe de destino precisa para aceitar ou conduzir o caso",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "",
+    "cranio",
+    "face",
+    "pescoco",
+    "coluna",
+    "torax",
+    "angiopulm",
+    "angioaorta",
+    "angiovenosa",
+    "abdome",
+    "angioabd",
+    "membro"
+   ]
+  },
+  {
+   "id": "avc",
+   "n": 0,
+   "g": "Neurológico",
+   "nm": "Suspeita de AVC agudo ou déficit neurológico focal",
+   "r": "\\bavc|\\bave\\b|\\bavci\\b|acidente vascular|deficits? (neurologicos? |motor(es)? |sensitivos? )?(focal|focais|motor|sensitiv|a direita|a esquerda|novos?)|novos? deficits?|hemipar|hemipleg|afasi|disfasi|disartri|fala (embol|enrol|arrast)|desvio (de )?rima|paralisia facial|perda (subita |aguda )?de forca (em |no |na )?(dimidio|hemicorpo|mse|msd|mie|mid|membro)",
+   "q": null,
+   "up": null,
+   "ag": true,
+   "pr": "TC de crânio sem contraste + angio-TC de crânio e vasos cervicais; perfusão conforme protocolo local",
+   "f": [
+    "AIS"
+   ],
+   "t": null,
+   "ex": [
+    "cranio",
+    "pescoco"
+   ]
+  },
+  {
+   "id": "hic",
+   "n": 0,
+   "g": "Neurológico",
+   "nm": "Suspeita de hemorragia intracraniana, herniação, hidrocefalia aguda ou efeito de massa",
+   "r": "hemorragia (intracran|subaracn|intraparenq|cerebral|intraventric)|\\bhsa\\b|hematoma (subdural|extradural|epidural|intracran|intraparenq)|\\bavch\\b|sangramento (no |em |de )?snc|sangramento intracran|herniac|hidrocefalia|efeito de massa|anisocori",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC de crânio sem contraste",
+   "f": [
+    "ICH"
+   ],
+   "t": null,
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "cons",
+   "n": 0,
+   "g": "Neurológico",
+   "nm": "Rebaixamento agudo do nível de consciência",
+   "r": "rebaixamento|\\brnc\\b|queda do nivel de consciencia|torpor|\\bcoma\\b|nao responsiv|despertar (ineficaz|lentificado|insatisf)|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+   "q": null,
+   "up": null,
+   "ag": true,
+   "pr": "TC de crânio sem contraste",
+   "f": [
+    "ACR",
+    "ICH"
+   ],
+   "t": "Altered Mental Status, Coma, Delirium, and Psychosis",
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "pic",
+   "n": 0,
+   "g": "Neurológico",
+   "nm": "Hipertensão intracraniana ou disfunção / mobilização de DVE",
+   "r": "hipertensao intracran|\\bhic\\b|(dve|derivacao).{0,80}(mobiliz|disfun|obstru|deslocad|nao drena)",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC de crânio sem contraste",
+   "f": [
+    "ICH"
+   ],
+   "t": null,
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "cefA",
+   "n": 0,
+   "g": "Neurológico",
+   "nm": "Cefaleia súbita (\"pior da vida\") ou cefaleia em anticoagulado / coagulopatia",
+   "r": "cefaleia.{0,60}(subita|pior da vida|explosiva|em trovoada)|(subita|explosiva).{0,20}cefaleia|(cefaleia.{0,120}(anticoag|heparin|enoxa|varfarin|marevan|rivarox|apixab|dabigat|plaquetop|coagulopat|\\binr\\b|hemofil))|((anticoag|heparin|plaquetop|coagulopat|\\binr\\b).{0,120}cefaleia)",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC de crânio sem contraste; angio-TC se suspeita de HSA",
+   "f": [
+    "ICH",
+    "ACR"
+   ],
+   "t": "Headache",
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "conf",
+   "n": 1,
+   "g": "Neurológico",
+   "nm": "Confusão, sonolência ou desorientação aguda",
+   "r": "sonolen|desorient|confus(o|a|ao)\\b|lentifica|agitac",
+   "q": null,
+   "up": null,
+   "ag": true,
+   "pr": "TC de crânio sem contraste",
+   "f": [
+    "ACR"
+   ],
+   "t": "Altered Mental Status, Coma, Delirium, and Psychosis",
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "cefS",
+   "n": 1,
+   "g": "Neurológico",
+   "nm": "Cefaleia nova ou intensa com sinal de alarme (vômitos, febre, imunossupressão, neoplasia, gestação)",
+   "r": "cefaleia",
+   "q": "intens|forte|eva\\s*(7|8|9|10)|\\bnova\\b|vomit|febre|imunossup|transplant|\\btx\\b|\\bhiv\\b|\\bb24\\b|oncolog|neoplas|\\bca\\b|cancer|carcinom|metast|\\bmtx\\b|gestant|puerper",
+   "up": null,
+   "ag": true,
+   "pr": "TC de crânio; RM preferível para metástases",
+   "f": [
+    "ACR"
+   ],
+   "t": "Headache",
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "tceG",
+   "n": 0,
+   "g": "Trauma",
+   "nm": "TCE com critério de gravidade (Glasgow ≤ 13, anticoagulação, déficit, anisocoria, fratura de crânio)",
+   "r": "\\btce\\b|trauma (craniano|cranio|de cranio)|traumatismo cranio|queda.{0,40}(bateu|batida|cabeca|cranio)|trauma.{0,20}cabeca",
+   "q": "anticoag|heparin|varfarin|marevan|rivarox|apixab|dabigat|anisocor|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|rebaixamento|\\brnc\\b|\\bcoma\\b|deficit|convuls|fratura (de )?(cranio|afundamento)",
+   "up": null,
+   "ag": false,
+   "pr": "TC de crânio sem contraste",
+   "f": [
+    "NICE",
+    "TRAUMA"
+   ],
+   "t": null,
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "tceR",
+   "n": 1,
+   "g": "Trauma",
+   "nm": "TCE com fator de risco para lesão (vômitos, amnésia, sonolência, idoso, imunossupressão, coagulopatia)",
+   "r": "\\btce\\b|trauma (craniano|cranio|de cranio)|traumatismo cranio|queda.{0,40}(bateu|batida|cabeca|cranio)|trauma.{0,20}cabeca",
+   "q": "vomit|amnesi|sonolen|confus|cefaleia|perda de consciencia|desmai|idos|\\b(6[5-9]|[7-9]\\d) anos|imunossup|transplant|\\btx\\b|plaquet|hematol|alcool|etilis",
+   "up": null,
+   "ag": false,
+   "pr": "TC de crânio sem contraste",
+   "f": [
+    "CCHR",
+    "NICE"
+   ],
+   "t": null,
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "tceL",
+   "n": 3,
+   "g": "Trauma",
+   "nm": "TCE leve sem fator de risco descrito",
+   "r": "\\btce\\b|trauma (craniano|cranio|de cranio)|traumatismo cranio|queda.{0,40}(bateu|batida|cabeca|cranio)|trauma.{0,20}cabeca",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Aplicar Canadian CT Head Rule: pode não haver indicação de TC",
+   "f": [
+    "CCHR"
+   ],
+   "t": null,
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "conv",
+   "n": 1,
+   "g": "Neurológico",
+   "nm": "Crise convulsiva nova ou recorrente",
+   "r": "convuls|crise epilet|epilep|estado de mal|status epilept",
+   "q": null,
+   "up": [
+    "deficit|rebaix|\\brnc\\b|confus|sonolen|\\bcoma\\b|glasgow|nivel de consciencia|estado de mal|status",
+    0,
+    "déficit neurológico ou alteração da consciência"
+   ],
+   "ag": false,
+   "pr": "TC de crânio; RM eletiva para investigação etiológica",
+   "f": [
+    "ACR"
+   ],
+   "t": "Seizures and Epilepsy",
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "medu",
+   "n": 1,
+   "g": "Neurológico",
+   "nm": "Suspeita de compressão medular ou síndrome da cauda equina",
+   "r": "compressao medular|cauda equina|nivel sensitivo|paraparesi|parapleg|tetrapar|tetrapleg|perda (aguda |subita )?de forca (aguda |subita )?(em |nos |de )?(mmii|membros inferiores|ambos)|reducao de forca (em |nos )?(mmii|mid e mie)|retencao urinaria aguda",
+   "q": null,
+   "up": null,
+   "ag": true,
+   "pr": "RM é o exame de escolha; TC se RM indisponível ou contraindicada",
+   "f": [
+    "ACR"
+   ],
+   "t": "Myelopathy",
+   "ex": [
+    "coluna"
+   ]
+  },
+  {
+   "id": "tvc",
+   "n": 1,
+   "g": "Neurológico",
+   "nm": "Suspeita de trombose venosa cerebral",
+   "r": "trombose venosa cerebral|trombose de seio|\\btvc\\b",
+   "q": null,
+   "up": null,
+   "ag": true,
+   "pr": "Angio-TC venosa de crânio (ou RM com venografia)",
+   "f": [
+    "ACR"
+   ],
+   "t": "Cerebrovascular Diseases–Stroke and Stroke-Related Conditions",
+   "ex": [
+    "cranio",
+    "angiovenosa"
+   ]
+  },
+  {
+   "id": "dve",
+   "n": 3,
+   "g": "Neurológico",
+   "nm": "Portador de DVE/derivação sem piora descrita",
+   "r": "\\bdve\\b|derivacao ventric|\\bdvp\\b",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC de crânio sem contraste",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "ncPO",
+   "n": 3,
+   "g": "Neurológico",
+   "nm": "Controle pós-operatório de neurocirurgia sem intercorrência descrita",
+   "r": "(pos[- ]?op\\w*|\\bpoi\\b|\\bpo\\b|\\bpot\\b).{0,60}(neurocir|craniot|hipofis|transesfen|\\bncg\\b|adenoma|fistula liquor|meningioma)|(neurocir|\\bncg\\b).{0,20}(pos|controle)",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC de crânio sem contraste",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "cef",
+   "n": 3,
+   "g": "Neurológico",
+   "nm": "Cefaleia sem sinal de alarme descrito",
+   "r": "cefaleia|enxaqueca|migranea",
+   "q": null,
+   "up": null,
+   "ag": true,
+   "pr": "Imagem geralmente não indicada sem sinal de alarme",
+   "f": [
+    "ACR"
+   ],
+   "t": "Headache",
+   "ex": [
+    "cranio"
+   ]
+  },
+  {
+   "id": "poli",
+   "n": 1,
+   "g": "Trauma",
+   "nm": "Trauma de alta energia ou politrauma estável",
+   "r": "politrauma|acidente (automob|de moto|motocicl|de transito|de carro)|colisao|atropel|queda de (altura|\\d+ ?m)|ferimento por arma|\\bfaf\\b|\\bfab\\b|arma branca|alta energia|esmagamento|capotamento",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade hemodinâmica"
+   ],
+   "ag": false,
+   "pr": "TC de corpo inteiro conforme protocolo de trauma",
+   "f": [
+    "TRAUMA"
+   ],
+   "t": null,
+   "ex": [
+    "cranio",
+    "coluna",
+    "torax",
+    "abdome",
+    "angioaorta",
+    "angioabd"
+   ]
+  },
+  {
+   "id": "tpel",
+   "n": 1,
+   "g": "Trauma",
+   "nm": "Trauma pélvico, abdominal ou torácico",
+   "r": "trauma (pelvic|abdominal|toracic|de pelve|de abdome|de torax)|fratura (de )?(pelve|bacia|pelvica)",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|queda (de |da )?(hb|hemoglob)|transfus",
+    0,
+    "sinais de sangramento ou instabilidade"
+   ],
+   "ag": false,
+   "pr": "TC com contraste, fase arterial se suspeita de sangramento",
+   "f": [
+    "TRAUMA"
+   ],
+   "t": null,
+   "ex": [
+    "torax",
+    "abdome",
+    "angioabd",
+    "angioaorta"
+   ]
+  },
+  {
+   "id": "tcol",
+   "n": 1,
+   "g": "Trauma",
+   "nm": "Trauma de coluna",
+   "r": "trauma.{0,30}(coluna|raqui|cervical)|fratura.{0,15}(vertebr|coluna|cervical)",
+   "q": null,
+   "up": [
+    "deficit|paresi|plegi|parestesi|perda de forca",
+    0,
+    "déficit neurológico"
+   ],
+   "ag": false,
+   "pr": "TC de coluna; RM se déficit",
+   "f": [
+    "ACR",
+    "NICE"
+   ],
+   "t": "Suspected Spine Trauma",
+   "ex": [
+    "coluna"
+   ]
+  },
+  {
+   "id": "aor",
+   "n": 0,
+   "g": "Cardiovascular",
+   "nm": "Suspeita de síndrome aórtica aguda (dissecção, hematoma intramural, úlcera penetrante)",
+   "r": "dissecc|sindrome aortica|hematoma intramural|ulcera (aortica )?penetrante|dor (toracica|nas costas|dorsal).{0,60}(irradia\\w* (para )?(o )?dorso|lancinante|rasgando|dilacerante)|deficit de pulso|assimetria de (pulso|pa\\b|pressao)|diferenca de (pa\\b|pressao)",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Angio-TC de tórax, abdome e pelve",
+   "f": [
+    "AORTA"
+   ],
+   "t": null,
+   "ex": [
+    "angioaorta"
+   ]
+  },
+  {
+   "id": "aneS",
+   "n": 0,
+   "g": "Cardiovascular",
+   "nm": "Aneurisma roto, em iminência de ruptura ou sintomático",
+   "r": "aneurism",
+   "q": "dor|rot[oa]\\b|rotura|ruptur|fissur|sintomat|choque|hipotens|massa expansiva",
+   "up": null,
+   "ag": false,
+   "pr": "Angio-TC de aorta",
+   "f": [
+    "AORTA"
+   ],
+   "t": null,
+   "ex": [
+    "angioaorta",
+    "angioabd"
+   ]
+  },
+  {
+   "id": "tep",
+   "n": 1,
+   "g": "Cardiovascular",
+   "nm": "Suspeita de TEP",
+   "r": "\\btep\\b|tromboembol|embolia pulmonar|evento trombotico|protocolo (para |de )?tep",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade, hipoxemia, síncope ou choque"
+   ],
+   "ag": false,
+   "pr": "Angio-TC de artérias pulmonares; no estável, avaliar probabilidade clínica e D-dímero antes",
+   "f": [
+    "PE"
+   ],
+   "t": null,
+   "ex": [
+    "angiopulm"
+   ]
+  },
+  {
+   "id": "dsub",
+   "n": 1,
+   "g": "Cardiovascular",
+   "nm": "Dispneia súbita, dor pleurítica ou hemoptise (excluir TEP)",
+   "r": "dispneia (subita|aguda|de inicio subito)|dor (pleurit|ventilatorio)|hemopt|(\\btvp\\b|trombose venosa profunda|tep previo).{0,60}(dispneia|taquicard|dessatur)|(dispneia|taquicard).{0,60}(\\btvp\\b|trombose venosa)",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade, hipoxemia, síncope ou choque"
+   ],
+   "ag": false,
+   "pr": "Angio-TC de artérias pulmonares",
+   "f": [
+    "PE"
+   ],
+   "t": null,
+   "ex": [
+    "angiopulm"
+   ]
+  },
+  {
+   "id": "dtor",
+   "n": 1,
+   "g": "Cardiovascular",
+   "nm": "Dor torácica aguda sem causa definida (síndrome aórtica ou TEP não excluídos)",
+   "r": "dor toracica|precordialg",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade"
+   ],
+   "ag": true,
+   "pr": "Protocolo conforme suspeita principal (aorta ou artérias pulmonares)",
+   "f": [
+    "CHEST"
+   ],
+   "t": null,
+   "ex": [
+    "torax",
+    "angiopulm",
+    "angioaorta"
+   ]
+  },
+  {
+   "id": "vasc",
+   "n": 1,
+   "g": "Cardiovascular",
+   "nm": "Suspeita de lesão vascular sem instabilidade (pseudoaneurisma, dissecção arterial periférica, lesão traumática)",
+   "r": "lesao vascular|pseudoaneurism|disseccao (de )?(carot|vertebr|arteria)|fistula arteriovenosa",
+   "q": null,
+   "up": [
+    "isquemi|instab|choque|hipotens|sangramento ativo",
+    0,
+    "isquemia de membro ou órgão ou instabilidade"
+   ],
+   "ag": false,
+   "pr": "Angio-TC do segmento",
+   "f": [
+    "AORTA",
+    "TRAUMA"
+   ],
+   "t": null,
+   "ex": [
+    "angioaorta",
+    "angioabd",
+    "pescoco",
+    "membro",
+    "cranio"
+   ]
+  },
+  {
+   "id": "isqM",
+   "n": 0,
+   "g": "Cardiovascular",
+   "nm": "Isquemia arterial aguda de membro",
+   "r": "isquemia (arterial )?aguda|oclusao arterial aguda|membro (frio|palido|cianotico)|ausencia de pulso|sem pulso",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Angio-TC arterial do segmento",
+   "f": [
+    "AORTA"
+   ],
+   "t": null,
+   "ex": [
+    "angioabd",
+    "angioaorta",
+    "membro"
+   ]
+  },
+  {
+   "id": "disp",
+   "n": 3,
+   "g": "Cardiovascular",
+   "nm": "Dispneia sem critério de gravidade descrito",
+   "r": "dispneia|desconforto respiratorio",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    1,
+    "dessaturação ou instabilidade"
+   ],
+   "ag": true,
+   "pr": "Radiografia de tórax primeiro; angio-TC se suspeita de TEP",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Respiratory Illness in Immunocompetent Patients",
+   "ex": [
+    "torax",
+    "angiopulm"
+   ]
+  },
+  {
+   "id": "dap",
+   "n": 3,
+   "g": "Cardiovascular",
+   "nm": "Doença arterial periférica ou arterite sem sinais de isquemia aguda",
+   "r": "doenca arterial periferica|\\bdap\\b|claudica|arterite|takayasu",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Angio-TC arterial; pode ser agendada se estável",
+   "f": [
+    "AORTA"
+   ],
+   "t": null,
+   "ex": [
+    "angioaorta",
+    "angioabd",
+    "membro"
+   ]
+  },
+  {
+   "id": "alv",
+   "n": 0,
+   "g": "Tórax",
+   "nm": "Suspeita de hemorragia alveolar",
+   "r": "hemorragia alveolar",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC de tórax sem contraste",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "torax"
+   ]
+  },
+  {
+   "id": "perf",
+   "n": 0,
+   "g": "Abdome",
+   "nm": "Suspeita de perfuração de víscera oca, pneumoperitônio ou pneumomediastino",
+   "r": "perfura|pneumoperit|ar livre|enfisema subcut|pneumomediast",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC com contraste IV",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Nonlocalized Abdominal Pain",
+   "ex": [
+    "abdome",
+    "torax"
+   ]
+  },
+  {
+   "id": "isqMes",
+   "n": 0,
+   "g": "Abdome",
+   "nm": "Suspeita de isquemia mesentérica aguda",
+   "r": "isquemia mesent|trombose mesent|isquemia intestinal|angina mesent",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Angio-TC de abdome (fases arterial e portal)",
+   "f": [
+    "AMI"
+   ],
+   "t": null,
+   "ex": [
+    "angioabd",
+    "abdome"
+   ]
+  },
+  {
+   "id": "obsG",
+   "n": 0,
+   "g": "Abdome",
+   "nm": "Obstrução ou hérnia com sinais de estrangulamento, isquemia ou sofrimento",
+   "r": "obstruc|semi-?oclus|sub-?oclus|oclusao intestinal|encarcer|hernia",
+   "q": "estrangul|sofrimento|isquemi|gangren|irritacao peritoneal|peritonit|choque",
+   "up": null,
+   "ag": false,
+   "pr": "TC com contraste IV",
+   "f": [
+    "ASBO"
+   ],
+   "t": null,
+   "ex": [
+    "abdome",
+    "torax"
+   ]
+  },
+  {
+   "id": "perit",
+   "n": 0,
+   "g": "Abdome",
+   "nm": "Peritonite ou abdome agudo com choque",
+   "r": "peritonit|abdome em tabua",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC com contraste IV",
+   "f": [
+    "ACR",
+    "SEPSIS"
+   ],
+   "t": "Acute Nonlocalized Abdominal Pain",
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "sang",
+   "n": 1,
+   "g": "Hemorragia",
+   "nm": "Sangramento ou queda de hemoglobina em paciente estável",
+   "r": "sangramento|sangrando|hemorragia(?! alveolar| digest| gastroint| intracran| subaracn| intraparenq| cerebral| intraventric)|queda (de |da )*(hb|hemoglob|hematimet)|(hb|hemoglobina) (em )?queda|hematuria|hemoperit|hematoma(?! (subdural|extradural|epidural|intracran|intraparenq))|\\b(hb|hemoglobina)[^0-9]{0,25}\\d{1,2}([,.]\\d)?\\s*(->|>>|>|para|-|ate)\\s*\\d|hemotransfus|necessidade de transfus|\\bhb\\s*(de\\s*)?[1-7][,.]\\d",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|vasopress|taquicard|\\bhb\\s*(de\\s*)?[1-6][,.]\\d|transfus",
+    1,
+    "repercussão hemodinâmica ou transfusão"
+   ],
+   "ag": true,
+   "pr": "Angio-TC (fases arterial e portal) quando a pergunta é sangramento ativo",
+   "f": [
+    "TRAUMA",
+    "ACR"
+   ],
+   "t": "Radiologic Management of Lower Gastrointestinal Tract Bleeding",
+   "ex": [
+    "angioabd",
+    "abdome",
+    "torax",
+    "cranio",
+    "angioaorta",
+    "angiopulm",
+    "membro"
+   ]
+  },
+  {
+   "id": "hdig",
+   "n": 1,
+   "g": "Hemorragia",
+   "nm": "Hemorragia digestiva",
+   "r": "hemorragia (digestiva|gastrointest)|melena|hematemese|enterorragia|hematoquezia|sangramento (via |por via )?retal|\\bhda\\b|\\bhdb\\b",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade"
+   ],
+   "ag": false,
+   "pr": "Endoscopia é a primeira linha; angio-TC se sangramento ativo com instabilidade ou endoscopia inconclusiva",
+   "f": [
+    "ACR"
+   ],
+   "t": "Nonvariceal Upper Gastrointestinal Bleeding",
+   "ex": [
+    "angioabd",
+    "abdome"
+   ]
+  },
+  {
+   "id": "obs",
+   "n": 2,
+   "g": "Abdome",
+   "nm": "Obstrução intestinal sem instabilidade",
+   "r": "obstrucao intestinal|semi-?oclus|sub-?oclus|oclusao intestinal|parada (de |da |na )?(eliminac|evacua)|sem evacuar|encarcer|volvo|vomitos biliosos|(crohn|brida|alca|intestin|aderen|estenose).{0,60}obstruc|obstruc.{0,30}(intestin|alca)|hernia.{0,30}obstruc|obstrucao\\s*\\?",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC de abdome com contraste IV",
+   "f": [
+    "ASBO"
+   ],
+   "t": null,
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "aag",
+   "n": 1,
+   "g": "Abdome",
+   "nm": "Abdome agudo descrito ou irritação peritoneal",
+   "r": "abdome agudo|irritacao peritoneal|defesa abdominal|descompressao (brusca )?(dolorosa|positiva)|blumberg|\\br10\\.0\\b",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade"
+   ],
+   "ag": false,
+   "pr": "TC de abdome com contraste IV",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Nonlocalized Abdominal Pain",
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "dabI",
+   "n": 2,
+   "g": "Abdome",
+   "nm": "Dor abdominal intensa ou refratária à analgesia",
+   "r": "dor.{0,40}(abdom|fossa iliaca|\\bfid\\b|\\bfie\\b|flanco|hipocondrio|epigast|baixo ventre|\\bhcd\\b|\\brcd\\b|periumbil|loja renal|enxerto).{0,60}(intens|forte|importante|refrat|sem melhora|eva\\s*(7|8|9|10))|(intens|forte|importante).{0,30}(abdom|fossa iliaca|\\bfid\\b|\\bfie\\b|flanco|baixo ventre)|dor (abdominal )?(intensa|forte|muito intensa)",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade"
+   ],
+   "ag": true,
+   "pr": "TC de abdome com contraste IV",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Nonlocalized Abdominal Pain",
+   "ex": [
+    "abdome",
+    "angioabd"
+   ]
+  },
+  {
+   "id": "dorI",
+   "n": 2,
+   "g": "Geral",
+   "nm": "Dor aguda intensa ou refratária (localização não abdominal)",
+   "r": "dor.{0,25}(de forte intensidade|muito intensa|intensa|importante|refrataria|eva\\s*(7|8|9|10))",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade"
+   ],
+   "ag": true,
+   "pr": "TC da região da dor, conforme a hipótese",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "",
+    "cranio",
+    "face",
+    "pescoco",
+    "coluna",
+    "torax",
+    "angiopulm",
+    "angioaorta",
+    "angiovenosa",
+    "abdome",
+    "angioabd",
+    "membro"
+   ]
+  },
+  {
+   "id": "apen",
+   "n": 2,
+   "g": "Abdome",
+   "nm": "Suspeita de apendicite, diverticulite ou colecistite",
+   "r": "apendicit|diverticulit|colecistit",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC com contraste IV; US primeiro em colecistite, gestantes e crianças",
+   "f": [
+    "ACR"
+   ],
+   "t": "Right Lower Quadrant Pain; Left Lower Quadrant Pain",
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "colang",
+   "n": 1,
+   "g": "Abdome",
+   "nm": "Suspeita de colangite ou obstrução biliar",
+   "r": "colangit|ictericia|obstrucao (tumoral )?(de )?via biliar|dilatacao de vias biliares|coledoc|lesao (iatrogenica )?de (vvbb|via biliar)|saida de (grande quantidade de )?bile",
+   "q": null,
+   "up": [
+    "sonolen|confus|choque|hipotens|sepse",
+    0,
+    "sinais de sepse ou alteração do sensório"
+   ],
+   "ag": false,
+   "pr": "US primeiro; TC ou colangio-RM para causa e complicações",
+   "f": [
+    "ACR"
+   ],
+   "t": "Right Upper Quadrant Pain; Jaundice",
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "poG",
+   "n": 1,
+   "g": "Abdome",
+   "nm": "Complicação pós-operatória relevante (coleção, fístula, deiscência, sangramento) com possível intervenção",
+   "r": "(\\d+\\s*(o|º)?\\s*dpo|\\bdpo\\b|\\bpot?\\b|\\bpoi\\b|pos[- ]?op|pos[- ]?operat|apos (a )?cirurg)",
+   "q": "deiscen|fistul|colec|abscess|abcess|sangr|queda (de |da )*(hb|hemoglob)|extravas|\\bbile\\b|peritonit|perfur",
+   "up": [
+    "choque|instab|hipotens|vasopress",
+    0,
+    "instabilidade"
+   ],
+   "ag": false,
+   "pr": "TC com contraste IV da região operada",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Nonlocalized Abdominal Pain (paciente pós-operatório com febre)",
+   "ex": [
+    "abdome",
+    "torax",
+    "pescoco",
+    "cranio",
+    "angioabd"
+   ]
+  },
+  {
+   "id": "po",
+   "n": 2,
+   "g": "Abdome",
+   "nm": "Suspeita de complicação pós-operatória (coleção, fístula, deiscência, íleo, sangramento)",
+   "r": "(\\d+\\s*(o|º)?\\s*dpo|\\bdpo\\b|\\bpot?\\b|\\bpoi\\b|pos[- ]?op|pos[- ]?operat|apos (a )?cirurg)",
+   "q": "deiscen|fistul|colec|abscess|secrecao|febre|\\bdor\\b|vomit|\\bileo|distens|sangr|queda|extravas|leucocit|leucometria|piora|choque|taquicard|\\bbile\\b|complicac|corpo estranho|emet|nause|falha de progress|dieta",
+   "up": [
+    "choque|instab|hipotens|taquicard|deiscen|sangramento ativo",
+    0,
+    "instabilidade ou sangramento ativo"
+   ],
+   "ag": false,
+   "pr": "TC com contraste IV da região operada",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Nonlocalized Abdominal Pain (paciente pós-operatório com febre)",
+   "ex": [
+    "abdome",
+    "torax",
+    "pescoco",
+    "cranio",
+    "angioabd"
+   ]
+  },
+  {
+   "id": "sepG",
+   "n": 1,
+   "g": "Infeccioso",
+   "nm": "Sepse com provável foco cirúrgico ou intervencionista",
+   "r": "sepse|septic",
+   "q": null,
+   "up": [
+    "choque|vasopress|noradren|\\bdva\\b|instab|hipotens",
+    0,
+    "choque séptico"
+   ],
+   "ag": false,
+   "pr": "TC com contraste IV da região suspeita",
+   "f": [
+    "SEPSIS"
+   ],
+   "t": null,
+   "ex": [
+    "abdome",
+    "torax",
+    "cranio",
+    "face",
+    "pescoco"
+   ]
+  },
+  {
+   "id": "sep",
+   "n": 2,
+   "g": "Infeccioso",
+   "nm": "Complicação infecciosa ou piora clínica durante a internação, sem instabilidade",
+   "r": "foco (infeccioso|abdominal|a esclarecer|nao determinado)|rastreio infeccioso|febre (a esclarecer|sem foco|a\\/e)|imunossuprimido.{0,20}febre|febre.{0,40}(imunossup|neutrop|transplant)|piora infecciosa|piora clinica|infeccao\\s*\\?|febre.{0,60}(oncolog|neoplas|quimio|\\bqt\\b|tumor)|(oncolog|neoplas|tumor|quimio|\\bqt\\b).{0,80}febre",
+   "q": null,
+   "up": [
+    "choque|vasopress|noradren|\\bdva\\b|instab|hipotens",
+    0,
+    "choque séptico"
+   ],
+   "ag": false,
+   "pr": "TC com contraste IV da região suspeita",
+   "f": [
+    "SEPSIS",
+    "ACR"
+   ],
+   "t": "Fever Without Source or Unknown Origin",
+   "ex": [
+    "abdome",
+    "torax",
+    "cranio",
+    "face"
+   ]
+  },
+  {
+   "id": "absc",
+   "n": 1,
+   "g": "Infeccioso",
+   "nm": "Suspeita de abscesso profundo ou infecção necrosante (incluindo órbita e pescoço)",
+   "r": "abscess|abcess|\\bcolec(ao|oes)\\b|fasceite|necrotiz|gangren|mediastinit|empiema|celulite orbit|orbitari|periorbit|retrofaring|ludwig|infeccao (cervical )?profunda|flegmao",
+   "q": null,
+   "up": [
+    "intracran|trombose|seio cavernoso|deficit visual|proptose|via aerea|estridor",
+    0,
+    "risco de extensão intracraniana ou de via aérea"
+   ],
+   "ag": false,
+   "pr": "TC com contraste IV",
+   "f": [
+    "SEPSIS",
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "abdome",
+    "torax",
+    "face",
+    "pescoco",
+    "cranio",
+    "membro"
+   ]
+  },
+  {
+   "id": "uro",
+   "n": 1,
+   "g": "Infeccioso",
+   "nm": "Pionefrose, pielonefrite obstrutiva ou obstrução urinária (inclui enxerto renal)",
+   "r": "pionefrose|pielonefrite (obstrut|enfisemat|grave|do enxerto)|obstrucao urinaria|hidronefrose|anuria|oligur|reducao do volume urinario|disfuncao do enxerto|pos[- ]?renal",
+   "q": null,
+   "up": [
+    "choque|instab|hipotens|\\bpas?\\s*<\\s*\\d|vasopress|noradren|droga vasoativa|\\bdva\\b|sincope|dessatur|hipoxemi|\\bsat(uracao)?\\s*(<|de)?\\s*[5-8]\\d\\b|spo2\\s*(<|de)?\\s*[5-8]\\d|intubad|\\biot\\b|ventilacao mecanica|\\bpcr\\b|glasgow\\s*(<=?|de|=)?\\s*([3-9]|1[0-3])\\b|\\bgcs\\s*(<=?|=)?\\s*([3-9]|1[0-3])\\b",
+    0,
+    "instabilidade"
+   ],
+   "ag": false,
+   "pr": "US primeiro (rim nativo ou enxerto); TC se US inconclusivo",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Pyelonephritis",
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "febP",
+   "n": 3,
+   "g": "Infeccioso",
+   "nm": "Febre persistente em paciente estável",
+   "r": "febre (persistente|prolongada|recorrente)",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC dirigida à hipótese",
+   "f": [
+    "ACR"
+   ],
+   "t": "Fever Without Source or Unknown Origin",
+   "ex": [
+    "",
+    "cranio",
+    "face",
+    "pescoco",
+    "coluna",
+    "torax",
+    "angiopulm",
+    "angioaorta",
+    "angiovenosa",
+    "abdome",
+    "angioabd",
+    "membro"
+   ]
+  },
+  {
+   "id": "panc",
+   "n": 3,
+   "g": "Abdome",
+   "nm": "Pancreatite aguda sem complicação descrita",
+   "r": "pancreatit",
+   "q": null,
+   "up": [
+    "necros|complic|piora|infect|choque|febre|colec|sem melhora",
+    2,
+    "suspeita de complicação"
+   ],
+   "ag": false,
+   "pr": "TC não é necessária ao diagnóstico se clínica e enzimas confirmam; indicada após 72 h sem melhora, com piora clínica ou dúvida diagnóstica",
+   "f": [
+    "PANC"
+   ],
+   "t": null,
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "dab",
+   "n": 3,
+   "g": "Abdome",
+   "nm": "Dor abdominal sem sinais de gravidade descritos",
+   "r": "dor abdominal|dor.{0,25}\\b(fid|fie|flanco|baixo ventre|hipocondrio|epigastr|fossa iliaca|abdom|hcd|rcd|loja renal)",
+   "q": null,
+   "up": null,
+   "ag": true,
+   "pr": "TC de abdome se a clínica não esclarecer; US em mulheres jovens e crianças",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Nonlocalized Abdominal Pain",
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "ileo",
+   "n": 3,
+   "g": "Abdome",
+   "nm": "Íleo paralítico ou distensão sem sinais de obstrução mecânica",
+   "r": "ileo paralit|ileo metabol|gastroparesia|distensao abdominal|\\bileo\\b",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Radiografia de abdome pode responder",
+   "f": [
+    "ACR"
+   ],
+   "t": "Suspected Small-Bowel Obstruction",
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "pielo",
+   "n": 3,
+   "g": "Abdome",
+   "nm": "Pielonefrite, ITU ou litíase sem complicação descrita",
+   "r": "pielonefrit|\\bitu\\b|nefrolitias|litiase renal|colica renal",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "US primeiro; TC sem contraste para litíase",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Pyelonephritis; Acute Onset Flank Pain–Suspicion of Stone Disease",
+   "ex": [
+    "abdome"
+   ]
+  },
+  {
+   "id": "pneu",
+   "n": 3,
+   "g": "Tórax",
+   "nm": "Pneumonia, derrame pleural ou infecção respiratória sem insuficiência progressiva",
+   "r": "pneumonia|\\bpac\\b|broncopneumonia|derrame pleural|\\btosse\\b|\\bitr\\b|tuberculose|\\btb\\b",
+   "q": null,
+   "up": [
+    "insuficiencia respirat|dessatur|desvio|loculad|empiema|abscesso pulmonar",
+    2,
+    "derrame com desvio, loculação ou insuficiência respiratória"
+   ],
+   "ag": false,
+   "pr": "Radiografia (e US para derrame) antes da TC",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Respiratory Illness in Immunocompetent Patients",
+   "ex": [
+    "torax"
+   ]
+  },
+  {
+   "id": "face",
+   "n": 3,
+   "g": "Infeccioso",
+   "nm": "Infecção odontogênica ou de face",
+   "r": "odontogen|dentari|\\bdentes?\\b|\\bdor de dente|periodont|periapical|masseter|trismo|hemiface",
+   "q": null,
+   "up": [
+    "febre|abscess|abcess|edema|piora|trismo|contratura",
+    2,
+    "febre, abscesso ou piora apesar de antibiótico"
+   ],
+   "ag": false,
+   "pr": "TC de face com contraste IV",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "face",
+    "pescoco"
+   ]
+  },
+  {
+   "id": "dispo",
+   "n": 3,
+   "g": "Dispositivos",
+   "nm": "Localização de dispositivo (sonda, gastrostomia, cateter, dreno, duplo J) ou corpo estranho",
+   "r": "anteparo|gastrostomia|\\bgtt\\b|cateter|duplo j|corpo estranho|\\bdreno\\b|fragmento",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Radiografia geralmente responde; TC se inconclusiva",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "",
+    "cranio",
+    "face",
+    "pescoco",
+    "coluna",
+    "torax",
+    "angiopulm",
+    "angioaorta",
+    "angiovenosa",
+    "abdome",
+    "angioabd",
+    "membro"
+   ]
+  },
+  {
+   "id": "liq",
+   "n": 3,
+   "g": "Neurológico",
+   "nm": "Suspeita de fístula liquórica / rinorreia",
+   "r": "fistula liquor|rinorreia|liquorreia|secrecao (por via )?nasal|eliminacao de .{0,30}secrecao por via nasal",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "TC de base de crânio / seios da face",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "face",
+    "cranio"
+   ]
+  },
+  {
+   "id": "frat",
+   "n": 3,
+   "g": "Ortopedia",
+   "nm": "Suspeita de fratura sem instabilidade (inclui fratura patológica)",
+   "r": "fratura|trauma (em |de )?(punho|cotovelo|joelho|tornozelo|membro|braco|perna|quadril)|queda da propria altura",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Radiografia primeiro; TC para planejamento ou se a radiografia for inconclusiva",
+   "f": [
+    "ACR"
+   ],
+   "t": "Acute Hip Pain–Suspected Fracture; Acute Trauma to the Knee",
+   "ex": [
+    "membro",
+    "coluna",
+    "torax"
+   ]
+  },
+  {
+   "id": "rot",
+   "n": 4,
+   "g": "Programável",
+   "nm": "Estadiamento, rastreio, controle, caracterização ou planejamento sem mudança clínica aguda (P3 se paciente internado)",
+   "r": "estadiament|rastreio (neoplas|oncol)|rastreamento|controle evolutivo|seguimento|caracteriza|planejamento|pre[- ]?operat|pre[- ]?op\\b|eletiv|investigacao (de |etiologica de )?(neoplasia|massa|imunodef)|reavali|broncoscopia|tc (previa|do servico)|\\bcontrole\\b|(excluir|afastar|pesquisa de|investigar|rastrear)\\s+(mtx|metast|lesao secundaria)",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Agendar",
+   "f": [
+    "LOCAL",
+    "ACR"
+   ],
+   "t": "tópico específico da doença",
+   "ex": [
+    "",
+    "cranio",
+    "face",
+    "pescoco",
+    "coluna",
+    "torax",
+    "angiopulm",
+    "angioaorta",
+    "angiovenosa",
+    "abdome",
+    "angioabd",
+    "membro"
+   ]
+  },
+  {
+   "id": "cron",
+   "n": 4,
+   "g": "Programável",
+   "nm": "Sintoma crônico estável",
+   "r": "dor cronica|ha (\\d+|varios|alguns) (meses|anos)|de longa data",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Agendar",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "",
+    "cranio",
+    "face",
+    "pescoco",
+    "coluna",
+    "torax",
+    "angiopulm",
+    "angioaorta",
+    "angiovenosa",
+    "abdome",
+    "angioabd",
+    "membro"
+   ]
+  },
+  {
+   "id": "poS",
+   "n": 5,
+   "g": "Insuficiente",
+   "nm": "Pós-operatório sem descrição clínica",
+   "r": "(\\d+\\s*(o|º)?\\s*dpo|\\bdpo\\b|\\bpot?\\b|\\bpoi\\b|pos[- ]?op|pos[- ]?operat|apos (a )?cirurg)",
+   "q": null,
+   "up": null,
+   "ag": false,
+   "pr": "Descrever sinal ou sintoma da complicação suspeita",
+   "f": [
+    "LOCAL"
+   ],
+   "t": null,
+   "ex": [
+    "",
+    "cranio",
+    "face",
+    "pescoco",
+    "coluna",
+    "torax",
+    "angiopulm",
+    "angioaorta",
+    "angiovenosa",
+    "abdome",
+    "angioabd",
+    "membro"
+   ]
+  }
+ ]
+}

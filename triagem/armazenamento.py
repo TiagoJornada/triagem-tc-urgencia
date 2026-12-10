@@ -23,8 +23,15 @@ class ErroArmazenamento(Exception):
     pass
 
 
+VARIAVEIS = ("SHEETS_WEBHOOK_URL", "SHEETS_TOKEN")
+
+
+def variaveis_ausentes() -> list[str]:
+    return [v for v in VARIAVEIS if not os.environ.get(v, "").strip()]
+
+
 def configurado() -> bool:
-    return bool(os.environ.get("SHEETS_WEBHOOK_URL") and os.environ.get("SHEETS_TOKEN"))
+    return not variaveis_ausentes()
 
 
 def _seguro(v) -> str:
@@ -63,7 +70,7 @@ def linha_registro(res: Resultado, indicacao: str, exame: str, origem: str, modo
 
 
 def _post(payload: dict) -> dict:
-    url, token = os.environ.get("SHEETS_WEBHOOK_URL"), os.environ.get("SHEETS_TOKEN")
+    url, token = os.environ.get("SHEETS_WEBHOOK_URL", "").strip(), os.environ.get("SHEETS_TOKEN", "").strip()
     if not (url and token):
         raise ErroArmazenamento("Planilha não configurada.")
     try:
@@ -95,7 +102,7 @@ def avaliar(id_registro: str, concorda: bool, nivel_radiologista: str, funcao: s
 
 
 def listar(limite: int = 1000) -> list[dict]:
-    url, token = os.environ.get("SHEETS_WEBHOOK_URL"), os.environ.get("SHEETS_TOKEN")
+    url, token = os.environ.get("SHEETS_WEBHOOK_URL", "").strip(), os.environ.get("SHEETS_TOKEN", "").strip()
     if not (url and token):
         raise ErroArmazenamento("Planilha não configurada.")
     try:

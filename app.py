@@ -136,7 +136,9 @@ def grafico_niveis(serie_codigos: pd.Series) -> None:
 
 def aviso_armazenamento() -> None:
     if not arm.configurado():
-        st.info("A planilha de registros não está configurada: as classificações não serão gravadas.")
+        faltam = arm.variaveis_ausentes()
+        st.info("A planilha de registros não está configurada: as classificações não serão gravadas. "
+                f"Variável(is) ausente(s) ou vazia(s) no Render: {', '.join(faltam)}.")
 
 
 st.title("Triagem de TC de urgência pela indicação clínica")

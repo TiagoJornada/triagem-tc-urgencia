@@ -17,9 +17,12 @@ function resposta_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function tokenOk_(token) {
-  const t = PropertiesService.getScriptProperties().getProperty('TOKEN');
-  return !!t && token === t;
+// Retorna '' quando o token confere; senão, a mensagem de erro.
+function erroToken_(token) {
+  const t = String(PropertiesService.getScriptProperties().getProperty('TOKEN') || '').trim();
+  if (!t) return 'Propriedade TOKEN não encontrada no script (Configurações do projeto > Propriedades do script)';
+  if (String(token || '').trim() !== t) return 'Token inválido (o valor enviado não confere com a propriedade TOKEN)';
+  return '';
 }
 
 function aba_() {
@@ -36,7 +39,8 @@ function aba_() {
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return resposta_({ ok: false, erro: 'JSON inválido' }); }
-  if (!tokenOk_(d.token)) return resposta_({ ok: false, erro: 'Token inválido' });
+  const errP = erroToken_(d.token);
+  if (errP) return resposta_({ ok: false, erro: errP });
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -63,7 +67,8 @@ function doPost(e) {
 
 function doGet(e) {
   const p = e.parameter || {};
-  if (!tokenOk_(p.token)) return resposta_({ ok: false, erro: 'Token inválido' });
+  const errG = erroToken_(p.token);
+  if (errG) return resposta_({ ok: false, erro: errG });
   if (p.acao !== 'listar') return resposta_({ ok: false, erro: 'Ação desconhecida' });
   const sh = aba_();
   const ultima = sh.getLastRow();

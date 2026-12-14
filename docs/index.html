@@ -117,6 +117,7 @@ select{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);bo
 .src a{color:var(--acc)}
 ul.al{margin:0;padding-left:20px}
 ul.al li{margin:4px 0}
+#avForm[hidden]{display:none}
 .ia{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .ia p{margin:6px 0 0}
 </style>
@@ -535,13 +536,18 @@ function render(o){
   if(o.alt&&o.alt.length)h+=`<div class="blk"><h3>Antes da TC ou em vez dela</h3><ul class="al">`+o.alt.map(a=>`<li><b>${esc(a.o)}.</b> ${esc(a.q)} <span class="src">(${fonteHTML(a.f,a.t)})</span></li>`).join('')+`</ul></div>`;
   if(o.alert.length)h+=`<div class="blk"><h3>Alertas sobre o pedido</h3><ul class="al">`+o.alert.map(a=>`<li><b>${esc(a.k)}:</b> ${esc(a.m)} <span class="src">(${fonteHTML(a.f)})</span></li>`).join('')+`</ul></div>`;
   if(o.falta.length)h+=`<div class="blk"><h3>Falta no pedido</h3><ul class="al">`+o.falta.map(f=>`<li>${esc(f)}</li>`).join('')+`</ul></div>`;
-  h+=`<div class="ia" id="aval"><b>Avaliação do radiologista</b><p class="note" style="margin-top:4px">Registre se concorda com a classificação. As discordâncias são usadas para corrigir os critérios.</p>
-  <div class="row" style="margin-top:8px"><div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="avOk">Concordo</button></div>
-  <div style="flex:0 0 190px"><label class="l" for="avNivel">Ou reclassificar para</label><select id="avNivel"><option value="">—</option>${[0,1,2,3,4,5].map(n=>`<option value="${n}">${esc(NIV[n].nome)}</option>`).join('')}</select></div>
-  <div style="flex:1 1 260px"><label class="l" for="avCom">Comentário (opcional)</label><input id="avCom" type="text" maxlength="500" class="inp" placeholder="Ex.: queda de Hb não descrita; TEP estável"></div>
-  <div style="flex:0 0 auto"><button class="btn" id="avSalvar">Salvar avaliação</button></div></div><p class="note" id="avMsg" aria-live="polite"></p></div>`;
+  h+=`<div class="ia" id="aval"><b>Avaliação do radiologista</b><p class="note" style="margin-top:4px">Você concorda com esta classificação? As discordâncias são usadas para corrigir os critérios.</p>
+  <div class="row" style="margin-top:8px"><div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="avOk">Concordo</button><button class="btn ghost" id="avNao" aria-expanded="false" aria-controls="avForm">Não concordo</button></div></div>
+  <div id="avForm" hidden><div class="row" style="margin-top:4px">
+  <div style="flex:1 1 220px"><label class="l" for="avNivel">Nível que você daria</label><select id="avNivel"><option value="">Manter o nível</option>${[0,1,2,3,4,5].map(n=>`<option value="${n}">${esc(NIV[n].nome)}</option>`).join('')}</select></div>
+  <div style="flex:1 1 260px"><label class="l" for="avMot">Motivo da discordância <span class="req">*</span></label><select id="avMot"><option value="">Escolha</option><option>Exame incompatível com a indicação</option><option>Prioridade superestimada</option><option>Prioridade subestimada</option><option>Indicação incompleta ou mal descrita</option><option>Exame não indicado (outro método responde)</option><option>Outro</option></select></div></div>
+  <div class="row"><div style="flex:1 1 260px"><label class="l" for="avExa">Exame adequado na sua avaliação (opcional)</label><input id="avExa" type="text" maxlength="200" class="inp" placeholder="Ex.: TC de tórax sem contraste; US de abdome"></div>
+  <div style="flex:2 1 300px"><label class="l" for="avCom">Comentário (opcional)</label><input id="avCom" type="text" maxlength="400" class="inp" placeholder="Ex.: pedido de TEP para rastreio de nódulo"></div></div>
+  <div class="row"><div style="flex:0 0 auto"><button class="btn" id="avSalvar">Salvar avaliação</button></div></div></div>
+  <p class="note" id="avMsg" aria-live="polite"></p></div>`;
   $('#res').innerHTML=h;
   $('#avOk').onclick=()=>avaliar(true);$('#avSalvar').onclick=()=>avaliar(false);
+  $('#avNao').onclick=()=>{const f=$('#avForm');f.hidden=!f.hidden;$('#avNao').setAttribute('aria-expanded',!f.hidden);if(!f.hidden)$('#avNivel').focus()};
 }
 let ultimo=null;
 async function run(){
@@ -555,11 +561,11 @@ async function run(){
 }
 async function avaliar(concorda){
   if(!ultimo||!ultimo.id){$('#avMsg').textContent='A classificação ainda não foi registrada.';return}
-  const nv=$('#avNivel').value,com=$('#avCom').value.trim();
-  if(!concorda&&nv===''&&!com){$('#avMsg').textContent='Escolha o nível correto ou escreva um comentário.';return}
-  const av={concorda:concorda||(nv!==''&&+nv===ultimo.o.nivel),nivelRadiologista:concorda?ultimo.o.nivel:(nv===''?null:+nv),comentario:com.slice(0,500),em:new Date().toISOString()};
+  const nv=concorda?'':$('#avNivel').value,mot=concorda?'':$('#avMot').value,exa=concorda?'':$('#avExa').value.trim(),com=concorda?'':$('#avCom').value.trim();
+  if(!concorda&&!mot){$('#avMsg').textContent='Escolha o motivo da discordância.';$('#avMot').focus();return}
+  const av={concorda:!!concorda,nivelRadiologista:concorda?ultimo.o.nivel:(nv===''?ultimo.o.nivel:+nv),motivo:mot,exameAdequado:exa.slice(0,200),comentario:com.slice(0,400),em:new Date().toISOString()};
   $('#avOk').disabled=$('#avSalvar').disabled=true;
-  try{await api({acao:'avaliar',id:ultimo.id,avaliacao:av.concorda?'Concorda':'Reclassificado',nivel_radiologista:av.nivelRadiologista===null?'':NIV[av.nivelRadiologista].cod,funcao_avaliador:'',comentario:seguro(av.comentario),avaliado_em:agora()});$('#avMsg').textContent=av.concorda?'Avaliação salva: concorda.':'Avaliação salva: reclassificado para '+(av.nivelRadiologista===null?'(sem nível)':NIV[av.nivelRadiologista].cod)+'.'}
+  try{await api({acao:'avaliar',id:ultimo.id,avaliacao:av.concorda?'Concorda':'Reclassificado',nivel_radiologista:av.nivelRadiologista===null?'':NIV[av.nivelRadiologista].cod,funcao_avaliador:'',comentario:seguro([av.motivo&&'Motivo: '+av.motivo,av.exameAdequado&&'Exame adequado: '+av.exameAdequado,av.comentario].filter(Boolean).join(' | ')),avaliado_em:agora()});$('#avMsg').textContent=av.concorda?'Avaliação salva: concorda.':'Avaliação salva: não concorda ('+av.motivo.toLowerCase()+(av.nivelRadiologista!==ultimo.o.nivel?', nível '+NIV[av.nivelRadiologista].cod:'')+').'}
   catch(e){$('#avMsg').textContent=erroDb(e)}
   finally{$('#avOk').disabled=$('#avSalvar').disabled=false}
 }

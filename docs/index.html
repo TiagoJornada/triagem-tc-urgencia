@@ -118,6 +118,11 @@ select{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);bo
 ul.al{margin:0;padding-left:20px}
 ul.al li{margin:4px 0}
 #avForm[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#0F7A3B;color:#fff;font-weight:600;padding:12px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;z-index:50;font-size:16px}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.ia.salvo{border-color:#0F7A3B;box-shadow:inset 4px 0 0 #0F7A3B}
+.ok-msg{color:#0F7A3B!important;font-weight:600}
+
 .btn.ghost.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .ia{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .ia p{margin:6px 0 0}
@@ -557,6 +562,7 @@ function render(o){
 let ultimo=null;
 async function run(){
   if(!validar())return;
+  if(ultimo&&ultimo.id&&!ultimo.avaliado)toast('Lembrete: o pedido anterior ficou sem avaliação');
   const txt=$('#txt').value.trim(),ex=$('#exame').value.trim(),origem=$('#origem').value,sol=$('#sol').value.replace(/\s+/g,'');
   const o=classificar(txt,ex,origem);ultimo={txt,ex,origem,sol,o,id:null};render(o);
   $('#res').scrollIntoView({behavior:'smooth',block:'start'});
@@ -564,7 +570,8 @@ async function run(){
   try{await api({acao:'registrar',linhas:[reg]});ultimo.id=reg.id;$('#avMsg').textContent='Classificação registrada na planilha.'}
   catch(e){$('#avMsg').textContent=erroDb(e)}
 }
-let avTipo=null;
+let avTipo=null,toastT=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3500)}
 async function avaliar(concorda){
   if(!ultimo||!ultimo.id){$('#avMsg').textContent='A classificação ainda não foi registrada.';return}
   const nv=concorda?'':$('#avNivel').value,mot=concorda?'':$('#avMot').value,exa=concorda?'':$('#avExa').value.trim(),com=concorda?'':$('#avCom').value.trim();
@@ -572,7 +579,7 @@ async function avaliar(concorda){
   const tipo=concorda?'Concorda':(avTipo==='parcial'?'Concorda parcialmente':'Não concorda');
   const av={concorda:!!concorda,tipo,nivelRadiologista:concorda?ultimo.o.nivel:(nv===''?ultimo.o.nivel:+nv),motivo:mot,exameAdequado:exa.slice(0,200),comentario:com.slice(0,400),em:new Date().toISOString()};
   $('#avOk').disabled=$('#avSalvar').disabled=true;
-  try{await api({acao:'avaliar',id:ultimo.id,avaliacao:av.tipo,nivel_radiologista:av.nivelRadiologista===null?'':NIV[av.nivelRadiologista].cod,funcao_avaliador:'',comentario:seguro([av.motivo&&'Motivo: '+av.motivo,av.exameAdequado&&'Exame adequado: '+av.exameAdequado,av.comentario].filter(Boolean).join(' | ')),avaliado_em:agora()});$('#avMsg').textContent=av.concorda?'Avaliação salva: concorda.':'Avaliação salva: '+av.tipo.toLowerCase()+' ('+av.motivo.toLowerCase()+(av.nivelRadiologista!==ultimo.o.nivel?', nível '+NIV[av.nivelRadiologista].cod:'')+').'}
+  try{await api({acao:'avaliar',id:ultimo.id,avaliacao:av.tipo,nivel_radiologista:av.nivelRadiologista===null?'':NIV[av.nivelRadiologista].cod,funcao_avaliador:'',comentario:seguro([av.motivo&&'Motivo: '+av.motivo,av.exameAdequado&&'Exame adequado: '+av.exameAdequado,av.comentario].filter(Boolean).join(' | ')),avaliado_em:agora()});ultimo.avaliado=true;$('#aval').classList.add('salvo');$('#avMsg').classList.add('ok-msg');toast('✓ Avaliação salva');$('#avMsg').textContent=av.concorda?'✓ Avaliação salva: concorda.':'✓ Avaliação salva: '+av.tipo.toLowerCase()+' ('+av.motivo.toLowerCase()+(av.nivelRadiologista!==ultimo.o.nivel?', nível '+NIV[av.nivelRadiologista].cod:'')+').'}
   catch(e){$('#avMsg').textContent=erroDb(e)}
   finally{$('#avOk').disabled=$('#avSalvar').disabled=false}
 }
@@ -599,5 +606,6 @@ tabela('');$('#busca').addEventListener('input',e=>tabela(e.target.value));
 $('#refs').innerHTML=Object.values(FONTES).filter(f=>f.u).map(f=>`<li>${esc(f.c)} <a href="${f.u}" target="_blank" rel="noopener">${esc(f.u.replace('https://',''))}</a></li>`).join('');
 }
 </script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

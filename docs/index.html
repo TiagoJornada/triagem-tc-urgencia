@@ -66,6 +66,12 @@ select{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);bo
 
   <section id="painel-um">
     <div class="card">
+      <div class="row" style="margin:0 0 14px">
+        <div style="flex:1 1 280px"><label class="l" for="nome">Seu nome <span class="req">*</span></label>
+          <input id="nome" type="text" autocomplete="name" class="inp" required maxlength="80" aria-describedby="err-nome" placeholder="Nome do radiologista ou residente"><p class="err" id="err-nome"></p></div>
+        <div style="flex:0 0 200px"><label class="l" for="funcao">Função <span class="req">*</span></label>
+          <select id="funcao" aria-describedby="err-funcao"><option value="">Escolha</option><option>Radiologista</option><option>Residente R1</option><option>Residente R2</option><option>Residente R3</option><option>Residente R4</option></select><p class="err" id="err-funcao"></p></div>
+      </div>
       <div class="lblrow"><label class="l" for="txt">Indicação clínica <span class="req">*</span></label><button type="button" class="mic" id="mic" hidden aria-pressed="false" aria-label="Ditar a indicação clínica"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg><span id="micTxt">Ditar</span></button></div>
       <textarea id="txt" placeholder="Cole aqui a indicação clínica completa, como está no AGHU" required aria-describedby="err-txt"></textarea>
       <p class="err" id="err-txt"></p>
@@ -490,7 +496,7 @@ function registroDe(o,txt,ex,origem,modo,sol){
     exame_pode_ficar_amanha:o.dec.ex,laudo_pode_esperar:o.dec.la,
     criterios:o.crit.map(c=>c.r.id+':'+NIV[c.n].cod).join(', '),criterio_principal:o.crit[0]?o.crit[0].r.nm:'',
     alertas:o.alert.map(a=>a.k).join('; '),falta_no_pedido:o.falta.join('; '),alternativas:(o.alt||[]).map(a=>a.o).join('; '),
-    solicitacao_aghu:String(sol||'').slice(0,20)};
+    solicitacao_aghu:String(sol||'').slice(0,20),funcao_avaliador:seguro(avaliador())};
 }
 
 /* ditado por voz (reconhecimento de fala do navegador: Chrome e Edge) */
@@ -513,15 +519,17 @@ $('#mic').addEventListener('click',()=>{
 });
 
 /* uma indicação */
-function limparErros(){['txt','sol','exame'].forEach(id=>{$('#'+id).removeAttribute('aria-invalid');$('#err-'+id).textContent=''})}
+function limparErros(){['nome','funcao','txt','sol','exame'].forEach(id=>{$('#'+id).removeAttribute('aria-invalid');$('#err-'+id).textContent=''})}
 function validar(){
   limparErros();let ok=true;
+  if(!$('#nome').value.trim()){$('#nome').setAttribute('aria-invalid','true');$('#err-nome').textContent='Informe seu nome.';ok=false}
+  if(!$('#funcao').value){$('#funcao').setAttribute('aria-invalid','true');$('#err-funcao').textContent='Escolha sua função.';ok=false}
   if(!$('#txt').value.trim()){$('#txt').setAttribute('aria-invalid','true');$('#err-txt').textContent='Informe a indicação clínica.';ok=false}
   const solV=$('#sol').value.replace(/\s+/g,'');
   if(!solV){$('#sol').setAttribute('aria-invalid','true');$('#err-sol').textContent='Informe o número da solicitação no AGHU.';ok=false}
   else if(!/^\d{3,20}$/.test(solV)){$('#sol').setAttribute('aria-invalid','true');$('#err-sol').textContent='Use só os números da solicitação.';ok=false}
   if(!$('#exame').value.trim()){$('#exame').setAttribute('aria-invalid','true');$('#err-exame').textContent='Informe o exame solicitado.';ok=false}
-  if(!ok){const f=['txt','sol','exame'].find(id=>$('#'+id).getAttribute('aria-invalid'));$('#'+f).focus()}
+  if(!ok){const f=['nome','funcao','txt','sol','exame'].find(id=>$('#'+id).getAttribute('aria-invalid'));$('#'+f).focus()}
   return ok;
 }
 function render(o){
@@ -575,13 +583,17 @@ async function avaliar(concorda){
   const tipo=concorda?'Concorda':(avTipo==='parcial'?'Concorda parcialmente':'Não concorda');
   const av={concorda:!!concorda,tipo,nivelRadiologista:concorda?ultimo.o.nivel:(nv===''?ultimo.o.nivel:+nv),motivo:mot,exameAdequado:exa.slice(0,200),comentario:com.slice(0,400),em:new Date().toISOString()};
   $('#avOk').disabled=$('#avSalvar').disabled=true;
-  try{await api({acao:'avaliar',id:ultimo.id,avaliacao:av.tipo,nivel_radiologista:av.nivelRadiologista===null?'':NIV[av.nivelRadiologista].cod,funcao_avaliador:'',comentario:seguro([av.motivo&&'Motivo: '+av.motivo,av.exameAdequado&&'Exame adequado: '+av.exameAdequado,av.comentario].filter(Boolean).join(' | ')),avaliado_em:agora()});ultimo.avaliado=true;$('#aval').classList.add('salvo');$('#avMsg').classList.add('ok-msg');toast('✓ Avaliação salva');$('#avMsg').textContent=av.concorda?'✓ Avaliação salva: concorda.':'✓ Avaliação salva: '+av.tipo.toLowerCase()+' ('+av.motivo.toLowerCase()+(av.nivelRadiologista!==ultimo.o.nivel?', nível '+NIV[av.nivelRadiologista].cod:'')+').'}
+  try{await api({acao:'avaliar',id:ultimo.id,avaliacao:av.tipo,nivel_radiologista:av.nivelRadiologista===null?'':NIV[av.nivelRadiologista].cod,funcao_avaliador:seguro(avaliador()),comentario:seguro([av.motivo&&'Motivo: '+av.motivo,av.exameAdequado&&'Exame adequado: '+av.exameAdequado,av.comentario].filter(Boolean).join(' | ')),avaliado_em:agora()});ultimo.avaliado=true;$('#aval').classList.add('salvo');$('#avMsg').classList.add('ok-msg');toast('✓ Avaliação salva');$('#avMsg').textContent=av.concorda?'✓ Avaliação salva: concorda.':'✓ Avaliação salva: '+av.tipo.toLowerCase()+' ('+av.motivo.toLowerCase()+(av.nivelRadiologista!==ultimo.o.nivel?', nível '+NIV[av.nivelRadiologista].cod:'')+').'}
   catch(e){$('#avMsg').textContent=erroDb(e)}
   finally{$('#avOk').disabled=$('#avSalvar').disabled=false}
 }
 $('#go').onclick=run;
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()});
-['txt','sol','exame'].forEach(id=>$('#'+id).addEventListener('input',()=>{$('#'+id).removeAttribute('aria-invalid');$('#err-'+id).textContent=''}));
+['nome','funcao','txt','sol','exame'].forEach(id=>$('#'+id).addEventListener('input',()=>{$('#'+id).removeAttribute('aria-invalid');$('#err-'+id).textContent=''}));
+const avaliador=()=>$('#nome').value.trim().slice(0,80)+' ('+$('#funcao').value+')';
+try{$('#nome').value=localStorage.getItem('triagem_nome')||'';$('#funcao').value=localStorage.getItem('triagem_funcao')||''}catch(e){}
+$('#nome').addEventListener('change',()=>{try{localStorage.setItem('triagem_nome',$('#nome').value.trim())}catch(e){}});
+$('#funcao').addEventListener('change',()=>{try{localStorage.setItem('triagem_funcao',$('#funcao').value)}catch(e){};$('#funcao').removeAttribute('aria-invalid');$('#err-funcao').textContent=''});
 $('#limpar').onclick=()=>{$('#txt').value='';$('#sol').value='';$('#exame').value='';$('#origem').value='';limparErros();$('#res').innerHTML='';ultimo=null;$('#txt').focus()};
 
 $('#copModelo').onclick=async()=>{try{await navigator.clipboard.writeText($('#modelo').textContent);$('#copModeloMsg').textContent='Copiado.'}catch(e){$('#copModeloMsg').textContent='Selecione o texto e copie manualmente.'}};

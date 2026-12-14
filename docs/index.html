@@ -67,8 +67,8 @@ select{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--line);bo
   <section id="painel-um">
     <div class="card">
       <div class="row" style="margin:0 0 14px">
-        <div style="flex:1 1 280px"><label class="l" for="nome">Seu nome <span class="req">*</span></label>
-          <input id="nome" type="text" autocomplete="name" class="inp" required maxlength="80" aria-describedby="err-nome" placeholder="Nome do radiologista ou residente"><p class="err" id="err-nome"></p></div>
+        <div style="flex:1 1 280px"><label class="l" for="nome">Seu nome (opcional)</label>
+          <input id="nome" type="text" autocomplete="name" class="inp" maxlength="80" aria-describedby="err-nome" placeholder="Nome do radiologista ou residente"><p class="err" id="err-nome"></p></div>
         <div style="flex:0 0 200px"><label class="l" for="funcao">Função <span class="req">*</span></label>
           <select id="funcao" aria-describedby="err-funcao"><option value="">Escolha</option><option>Radiologista</option><option>Residente R1</option><option>Residente R2</option><option>Residente R3</option><option>Residente R4</option></select><p class="err" id="err-funcao"></p></div>
       </div>
@@ -522,7 +522,6 @@ $('#mic').addEventListener('click',()=>{
 function limparErros(){['nome','funcao','txt','sol','exame'].forEach(id=>{$('#'+id).removeAttribute('aria-invalid');$('#err-'+id).textContent=''})}
 function validar(){
   limparErros();let ok=true;
-  if(!$('#nome').value.trim()){$('#nome').setAttribute('aria-invalid','true');$('#err-nome').textContent='Informe seu nome.';ok=false}
   if(!$('#funcao').value){$('#funcao').setAttribute('aria-invalid','true');$('#err-funcao').textContent='Escolha sua função.';ok=false}
   if(!$('#txt').value.trim()){$('#txt').setAttribute('aria-invalid','true');$('#err-txt').textContent='Informe a indicação clínica.';ok=false}
   const solV=$('#sol').value.replace(/\s+/g,'');
@@ -590,7 +589,7 @@ async function avaliar(concorda){
 $('#go').onclick=run;
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()});
 ['nome','funcao','txt','sol','exame'].forEach(id=>$('#'+id).addEventListener('input',()=>{$('#'+id).removeAttribute('aria-invalid');$('#err-'+id).textContent=''}));
-const avaliador=()=>$('#nome').value.trim().slice(0,80)+' ('+$('#funcao').value+')';
+const avaliador=()=>{const n=$('#nome').value.trim().slice(0,80),f=$('#funcao').value;return n?n+' ('+f+')':f};
 try{$('#nome').value=localStorage.getItem('triagem_nome')||'';$('#funcao').value=localStorage.getItem('triagem_funcao')||''}catch(e){}
 $('#nome').addEventListener('change',()=>{try{localStorage.setItem('triagem_nome',$('#nome').value.trim())}catch(e){}});
 $('#funcao').addEventListener('change',()=>{try{localStorage.setItem('triagem_funcao',$('#funcao').value)}catch(e){};$('#funcao').removeAttribute('aria-invalid');$('#err-funcao').textContent=''});
